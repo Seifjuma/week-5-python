@@ -1,0 +1,31 @@
+
+class Superhero:
+    def __init__(self, name, power_level):
+        self.name = name
+        self.__power_level = power_level  # Encapsulated attribute
+
+    def get_power_level(self):
+        return self.__power_level
+
+    def set_power_level(self, level):
+        if level >= 0:
+            self.__power_level = level
+        else:
+            print("Power level must be non-negative.")
+
+    def introduce(self):
+        print(f"I am {self.name}, with power level {self.__power_level}!")
+
+# Subclass
+class FlyingHero(Superhero):
+    def __init__(self, name, power_level, flight_speed):
+        super().__init__(name, power_level)
+        self.flight_speed = flight_speed
+
+    def fly(self):
+        print(f"{self.name} is flying at {self.flight_speed} km/h!")
+
+# Example usage
+hero1 = FlyingHero("SkyBolt", 85, 300)
+hero1.introduce()
+hero1.fly()
